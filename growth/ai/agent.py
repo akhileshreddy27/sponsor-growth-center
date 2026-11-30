@@ -175,10 +175,13 @@ def _retry(fn, tries: int = 2):
         except ProviderError as e:
             msg = str(e)
             if i < tries - 1 and msg.startswith("429"):
-                # free tier is ~5 requests/min/model: honour the server's retry hint
-                m = re.search(r"retry in ([\d.]+)s", msg, re.I) or re.search(r'"retryDelay":\s*"(\d+)s"', msg)
-                wait = float(m.group(1)) if m else 20.0
-                if wait <= 40:
+                # Daily quota -> fail over to the next model immediately (no point waiting).
+                # Per-minute quota -> honour a short server retry hint, otherwise fail over.
+                if "PerDay" in msg or "per day" in msg.lower():
+                    raise
+                m = re.search(r"retry in ([\d.]+)s(?![\dhm])", msg, re.I) or re.search(r'"retryDelay":\s*"(\d+)s"', msg)
+                wait = float(m.group(1)) if m else None
+                if wait is not None and wait <= 30:
                     time.sleep(wait + 1)
                     continue
                 raise

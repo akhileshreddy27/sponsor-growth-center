@@ -414,6 +414,9 @@ def propose_task(ctx: ToolContext, title: str, rationale: str, owner_id: str | N
             due_date = pd.to_datetime(due_date).strftime("%Y-%m-%d")
         except (ValueError, TypeError) as e:
             raise ToolError("due_date must be YYYY-MM-DD") from e
+    valid_ini = {r[0] for r in ctx.conn.execute("SELECT initiative_id FROM initiatives")}
+    if initiative_id not in valid_ini:
+        initiative_id = None  # ignore invented ids; the model may only link real initiatives
     params = dict(title=title, owner_id=owner_id, due_date=due_date, priority=priority, description=description,
                   related_type=related_type, related_id=related_id, initiative_id=initiative_id)
     return _pend(ctx, "create_task", params,
