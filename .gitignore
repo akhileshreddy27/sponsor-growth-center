@@ -1,0 +1,9 @@
+.env
+.streamlit/secrets.toml
+data/growth_center.db
+data/growth_center.db-*
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.claude/
