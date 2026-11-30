@@ -5,7 +5,7 @@
 | Deliverable | Where |
 |---|---|
 | 3-slide strategy (PDF) | [`slides/A_Akhilesh_Reddy_Sponsorship_Growth_Strategy.pdf`](slides/A_Akhilesh_Reddy_Sponsorship_Growth_Strategy.pdf) (source: `slides/strategy_deck.html`) |
-| Working product (dashboard + campaign/task management + embedded AI analyst) | **Live app:** _add your Streamlit URL here_ · run locally: see [Setup](#setup) |
+| Working product (dashboard + campaign/task management + embedded AI analyst) | **Live app:** https://sponsor-growth-center-m3lgdmprqpeawyldhhmaz7.streamlit.app/ · run locally: see [Setup](#setup) |
 | Target model (reproducible calculations) | [`strategy/target_model.py`](strategy/target_model.py) |
 | Tests | [`tests/test_growth_center.py`](tests/test_growth_center.py) — 17 tests |
 
